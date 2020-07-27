@@ -3,6 +3,13 @@
 ## BottomNavigationBar----底部导航条
 BottomNavigationBar必须配合Scaffold使用
 ```
+int _selectedIndex = 0;
+void _onItemTapped(int index){
+  setSate((){
+   _selectedIndex = index;
+  });
+}
+@override
 Widgit build(BuildContent content){
   return Scaffold(
     bottomNavigationBar:BottomNavigationBar(
@@ -24,7 +31,7 @@ Widgit build(BuildContent content){
           title:Text('我')
          )
       ],
-      currentIndex:_currentIndex,
+      currentIndex:_selectedIndex,
       selectedItemColor:Colors.amber[800],
       ontap:_onItemTapped
     )
