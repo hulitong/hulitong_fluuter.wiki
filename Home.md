@@ -3,15 +3,27 @@
 ## BottomNavigationBar----底部导航条
 BottomNavigationBar必须配合Scaffold使用
 ```
-widgit build(BuildContent content){
-  new Scaffold(
+Widgit build(BuildContent content){
+  return Scaffold(
     bottomNavigationBar:BottomNavigationBar(
-      items: const <bottomNavigationBarItem>{
+      items: const <bottomNavigationBarItem>[
          bottomNavigationBarItem(
           icon:Icon(Icon.home),
           title:Text('首页')
+         ),
+         bottomNavigationBarItem(
+          icon:Icon(Icon.hot),
+          title:Text('热搜')
+         ),
+         bottomNavigationBarItem(
+          icon:Icon(Icon.cate),
+          title:Text('分类')
+         ),
+         bottomNavigationBarItem(
+          icon:Icon(Icon.user),
+          title:Text('我')
          )
-      },
+      ],
       currentIndex:_currentIndex,
       selectedItemColor:Colors.amber[800],
       ontap:_onItemTapped
